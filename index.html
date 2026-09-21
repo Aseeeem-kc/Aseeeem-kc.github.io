@@ -275,191 +275,8 @@ h1 .dim{color:var(--t3);}
 @media (max-width:480px){h1{font-size:clamp(38px,11vw,48px);}.hero-sub{font-size:16px;}}
 
 /* ============================================================
-   02 · VALUE / SYSTEM
-   ============================================================ */
-.val-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--line);gap:1px;}
-.val{
-  background:var(--bg);padding:32px 28px 28px;position:relative;min-height:260px;display:flex;flex-direction:column;
-  transition:background var(--d-comp) ease;outline-offset:-2px;
-}
-.val:hover,.val:focus-within{background:var(--bg-2);}
-.val .num{font-family:var(--mono);font-size:11.5px;color:var(--acc);letter-spacing:.08em;margin-bottom:34px;display:flex;justify-content:space-between;align-items:center;}
-.val .num i{width:8px;height:8px;border:1px solid var(--line-3);border-radius:2px;transform:rotate(45deg);transition:background var(--d-comp) ease,border-color var(--d-comp) ease;}
-.val:hover .num i,.val:focus-within .num i{background:var(--acc);border-color:var(--acc);}
-.val h3{font-size:21px;font-weight:500;letter-spacing:-.015em;margin:0 0 10px;}
-.val p{color:var(--t2);font-size:14.5px;line-height:1.6;margin:0;}
-.val .ex{
-  margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--t1);
-  max-height:0;opacity:0;transform:translateY(6px);overflow:hidden;
-  transition:max-height var(--d-comp) var(--e-std),opacity var(--d-comp) ease,transform var(--d-comp) var(--e-out),padding var(--d-comp) ease;
-  border-top:1px dashed transparent;
-}
-.val .ex::before{content:'→ ';color:var(--acc);}
-.val:hover .ex,.val:focus-within .ex{max-height:120px;opacity:1;transform:none;border-color:var(--line);}
-@media (max-width:1024px){.val-grid{grid-template-columns:repeat(2,1fr);}.val{min-height:220px;}}
-@media (max-width:860px){.val .ex{max-height:120px;opacity:1;transform:none;border-color:var(--line);}.val .num{margin-bottom:22px;}}
-@media (max-width:560px){.val-grid{grid-template-columns:1fr;}.val{min-height:0;padding:24px 20px;}}
-
-/* ============================================================
-   03 · FINANCE
-   ============================================================ */
-.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
-.inter{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:40px 0 0;max-width:420px;}
-.inter div{background:var(--bg);padding:16px 18px;font-family:var(--mono);font-size:12px;color:var(--t2);letter-spacing:.02em;display:flex;align-items:center;gap:10px;}
-.inter div::before{content:'';width:6px;height:6px;border-radius:1px;background:var(--acc);opacity:.85;}
-.inter div:nth-child(2)::before{background:var(--ok);}
-.inter div:nth-child(3)::before{background:var(--amber);}
-.inter div:nth-child(4)::before{background:var(--t2);}
-.ledger{margin:44px 0 0;border-top:1px solid var(--line);}
-.ledger .label{display:block;padding:14px 0 10px;}
-.ledger ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;}
-.ledger li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--t2);}
-.ledger li .k{font-family:var(--mono);font-size:10.5px;color:var(--t4);width:26px;flex:none;letter-spacing:.04em;}
-.ledger li::after{content:'';flex:1;border-bottom:1px dotted var(--line-2);margin-left:4px;opacity:.6;}
-.ledger li .tk{font-family:var(--mono);font-size:10px;color:var(--t4);}
-
-/* ops console */
-.console{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;position:sticky;top:96px;}
-.console-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-3);}
-.console-bar .dots{display:flex;gap:6px;}
-.console-bar .dots i{width:8px;height:8px;border-radius:50%;background:var(--bg-4);border:1px solid var(--line-2);}
-.console-bar .title{font-family:var(--mono);font-size:11px;color:var(--t3);letter-spacing:.04em;}
-.console-bar .tag{font-family:var(--mono);font-size:10px;color:var(--t4);letter-spacing:.08em;text-transform:uppercase;}
-.flow{padding:8px 0;}
-.fstep{
-  display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:13px 20px;position:relative;
-  transition:background var(--d-comp) ease;
-}
-.fstep + .fstep{border-top:1px solid var(--line);}
-.fstep .idx{font-family:var(--mono);font-size:11px;color:var(--t4);}
-.fstep .name{font-size:14.5px;color:var(--t3);transition:color var(--d-comp) ease;}
-.fstep .sys-lbl{display:block;font-family:var(--mono);font-size:10.5px;color:var(--t4);margin-top:2px;letter-spacing:.02em;}
-.fstep .st{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t4);
-  display:inline-flex;align-items:center;gap:7px;padding:4px 9px;border:1px solid var(--line);border-radius:4px;min-width:96px;justify-content:center;
-  transition:all var(--d-comp) ease;
-}
-.fstep .st::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--t4);}
-.fstep.active .name{color:var(--t1);}
-.fstep.active{background:rgba(255,255,255,.02);}
-.fstep.active .st{color:var(--acc);border-color:var(--acc-line);}
-.fstep.active .st::before{background:var(--acc);animation:pulse-acc 1.2s ease-in-out infinite;}
-@keyframes pulse-acc{0%,100%{opacity:1;}50%{opacity:.35;}}
-.fstep.done .name{color:var(--t2);}
-.fstep.done .st{color:var(--ok);border-color:rgba(67,185,137,.35);}
-.fstep.done .st::before{background:var(--ok);}
-.fstep.human .idx::after{content:'H';font-size:9px;color:var(--amber);margin-left:4px;}
-.console-foot{border-top:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--t4);letter-spacing:.04em;}
-.console-foot .h{display:inline-flex;align-items:center;gap:6px;}
-.console-foot .h::before{content:'H';color:var(--amber);font-size:9px;}
-.pbar{height:1px;background:var(--line);position:relative;}
-.pbar span{position:absolute;left:0;top:0;height:100%;background:var(--acc);width:0;transition:width .9s var(--e-std);}
-@media (max-width:1024px){.fin-grid{gap:48px;}}
-@media (max-width:860px){.fin-grid{grid-template-columns:1fr;}.console{position:static;}.ledger ul{grid-template-columns:1fr;}.ledger li::after{display:none;}}
-@media (max-width:480px){.fstep{grid-template-columns:32px 1fr auto;padding:12px 14px;gap:10px;}.fstep .st{min-width:0;}.fstep .st span{display:none;}}
-
-/* ============================================================
-   04 · IMPACT
-   ============================================================ */
-.impact{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.metric{padding:36px 28px 32px;position:relative;}
-.metric + .metric{border-left:1px solid var(--line);}
-.metric .n{font-size:clamp(64px,7vw,104px);font-weight:500;letter-spacing:-.05em;line-height:.95;display:flex;align-items:flex-start;gap:4px;font-variant-numeric:tabular-nums;}
-.metric .n .u{font-size:.42em;color:var(--acc);margin-top:.18em;letter-spacing:-.02em;}
-.metric .n .u2{font-family:var(--mono);font-size:.22em;color:var(--t3);margin-top:1.1em;letter-spacing:.02em;white-space:nowrap;}
-.metric p{margin:14px 0 0;color:var(--t2);font-size:14.5px;line-height:1.55;max-width:26ch;}
-.metric .src{display:block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t4);}
-.impact-copy p{color:var(--t2);font-size:16px;line-height:1.7;margin:0 0 18px;}
-.impact-copy p strong{color:var(--t1);font-weight:500;}
-
-/* touchpoint viz */
-.tp{margin-top:36px;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px 20px;background:var(--bg-2);}
-.tp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;}
-.tp-head .label{color:var(--t2);}
-.tp-head .note{font-family:var(--mono);font-size:10.5px;color:var(--t4);letter-spacing:.04em;}
-.tp-row{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:10px 0;}
-.tp-row + .tp-row{border-top:1px solid var(--line);}
-.tp-row .k{font-family:var(--mono);font-size:11.5px;color:var(--t3);letter-spacing:.02em;}
-.tp-track{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;position:relative;}
-.tp-track::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-2);z-index:0;}
-.tp-cell{position:relative;z-index:1;display:flex;justify-content:center;}
-.tp-cell i{
-  width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg-2);display:grid;place-items:center;
-  font-family:var(--mono);font-size:9.5px;color:var(--t4);
-  transform:scale(.7);opacity:0;transition:transform var(--d-comp) var(--e-out),opacity var(--d-comp) ease,background var(--d-comp) ease,border-color var(--d-comp) ease,color var(--d-comp) ease;
-  transition-delay:calc(var(--i)*90ms);
-}
-.in .tp-cell i{transform:none;opacity:1;}
-.tp-cell i.man{background:var(--bg-4);border-color:var(--t3);color:var(--t2);}
-.tp-cell i.hum{background:rgba(214,166,74,.14);border-color:var(--amber);color:var(--amber);}
-.tp-cell i.auto{background:var(--acc-soft);border-color:var(--acc-line);color:var(--acc);}
-.tp-steps{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-top:8px;}
-.tp-steps div{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
-.tp-steps span{font-family:var(--mono);font-size:9.5px;color:var(--t4);text-align:center;letter-spacing:.02em;}
-.tp-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--t3);letter-spacing:.04em;}
-.tp-legend span{display:inline-flex;align-items:center;gap:7px;}
-.tp-legend i{width:9px;height:9px;border-radius:50%;border:1px solid var(--t3);background:var(--bg-4);}
-.tp-legend i.hum{border-color:var(--amber);background:rgba(214,166,74,.14);}
-.tp-legend i.auto{border-color:var(--acc-line);background:var(--acc-soft);}
-@media (max-width:1024px){.impact{gap:40px;}}
-@media (max-width:860px){.impact{grid-template-columns:1fr;}}
-@media (max-width:560px){.metrics{grid-template-columns:1fr;}.metric + .metric{border-left:none;border-top:1px solid var(--line);}.metric{padding:28px 4px 24px;}.tp-row,.tp-steps{grid-template-columns:1fr;gap:10px;}.tp-steps span{display:none;}.tp{padding:18px 16px;}}
-
-/* ============================================================
-   05 · FEATURED CASE STUDY
-   ============================================================ */
-.case{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;}
-.case-top{padding:36px 40px 32px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;}
-.case-top .kicker{display:flex;gap:14px;align-items:center;margin-bottom:18px;}
-.case-top .kicker .pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc-line);padding:4px 9px;border-radius:4px;}
-.case-top h3{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;}
-.case-top .sub{color:var(--t2);font-size:16.5px;line-height:1.6;max-width:640px;margin:0;}
-.case-body{display:grid;grid-template-columns:1.1fr .9fr;}
-.case-text{padding:36px 40px 40px;border-right:1px solid var(--line);display:grid;gap:0;}
-.cblock{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:24px;}
-.cblock:first-child{border-top:none;padding-top:0;}
-.cblock .label{padding-top:4px;}
-.cblock p{margin:0;color:var(--t2);font-size:15.5px;line-height:1.7;}
-.cblock p strong{color:var(--t1);font-weight:500;}
-.case-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
-.case-out div{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--bg);}
-.case-out b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em;}
-.case-out b small{color:var(--acc);font-size:.6em;}
-.case-out span{font-size:12.5px;color:var(--t3);}
-.case-viz{padding:36px 40px;display:flex;flex-direction:column;gap:28px;background:linear-gradient(180deg,rgba(255,255,255,.012),transparent);}
-.pipe{position:relative;padding-left:34px;display:grid;gap:0;}
-.pipe::before{content:'';position:absolute;left:11px;top:14px;bottom:14px;width:1px;background:var(--line-2);}
-.pipe .draw{position:absolute;left:11px;top:14px;bottom:14px;width:1px;background:var(--acc);transform:scaleY(0);transform-origin:0 0;transition:transform 1.6s var(--e-in-out) .2s;}
-.in .pipe .draw{transform:scaleY(1);}
-.pipe .runner{position:absolute;left:8px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);opacity:0;}
-.in .pipe .runner{animation:run 5.5s var(--e-in-out) 1.6s infinite;}
-@keyframes run{0%{transform:translateY(0);opacity:0;}6%{opacity:1;}88%{opacity:1;}100%{transform:translateY(calc(var(--h) - 7px));opacity:0;}}
-.pnode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;position:relative;}
-.pnode::before{content:'';position:absolute;left:-27px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--bg-2);border:1px solid var(--line-3);transform:translateY(-50%);transition:background var(--d-comp) ease,border-color var(--d-comp) ease;transition-delay:calc(var(--i)*260ms + 200ms);}
-.in .pnode::before{background:var(--acc);border-color:var(--acc);}
-.pnode .t{font-size:15px;color:var(--t1);}
-.pnode .s{font-family:var(--mono);font-size:10.5px;color:var(--t4);letter-spacing:.04em;text-transform:uppercase;}
-.pnode.human .t::after{content:'human';font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(214,166,74,.4);border-radius:3px;padding:1px 6px;margin-left:10px;vertical-align:middle;}
-.pipe .pnode + .pnode{border-top:1px solid var(--line);}
-.stack{display:flex;flex-wrap:wrap;gap:8px;}
-.stack span{font-family:var(--mono);font-size:11.5px;color:var(--t2);border:1px solid var(--line);border-radius:4px;padding:5px 10px;background:var(--bg);}
-.case-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:8px;}
-.case-cta .label{color:var(--t4);}
-@media (max-width:1024px){.case-top,.case-text,.case-viz{padding:28px 28px;}.cblock{grid-template-columns:100px 1fr;gap:16px;}}
-@media (max-width:860px){.case-body{grid-template-columns:1fr;}.case-text{border-right:none;border-bottom:1px solid var(--line);}.case-top{grid-template-columns:1fr;}}
-@media (max-width:560px){.case-top,.case-text,.case-viz{padding:22px 16px;}.cblock{grid-template-columns:1fr;gap:8px;}.case-out{grid-template-columns:1fr;}}
-
-/* ============================================================
    06 · SELECTED WORK
    ============================================================ */
-.filters{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 20px;}
-.filter-btn{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:8px 12px;background:transparent;border:1px solid transparent;border-radius:4px;
-  color:var(--t3);cursor:pointer;min-height:36px;transition:color var(--d-micro) ease,border-color var(--d-micro) ease,background var(--d-micro) ease;
-}
-.filter-btn:hover{color:var(--t1);background:rgba(255,255,255,.03);}
-.filter-btn.active{color:var(--t1);border-color:var(--line-2);background:var(--bg-2);}
 .work-list{display:grid;border-top:1px solid var(--line);}
 .proj{
   display:grid;grid-template-columns:120px 1fr 300px 40px;gap:36px;align-items:center;padding:36px 0;border-bottom:1px solid var(--line);
@@ -583,12 +400,6 @@ h1 .dim{color:var(--t3);}
 /* ============================================================
    07 · EXPERIENCE
    ============================================================ */
-.arc{display:flex;flex-wrap:wrap;gap:0;align-items:center;margin:0 0 56px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
-.arc span{font-family:var(--mono);font-size:11.5px;color:var(--t3);padding:12px 18px;letter-spacing:.02em;display:flex;align-items:center;gap:14px;flex:1;background:var(--bg-2);}
-.arc span + span{border-left:1px solid var(--line);}
-.arc span:last-child{color:var(--t1);background:var(--bg-3);flex:1.5;}
-.arc span:last-child::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--acc);}
-.arc span .n{color:var(--t4);}
 .xp{position:relative;display:grid;gap:0;}
 .xp::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line);}
 .xp-item{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:0 0 56px 48px;position:relative;}
@@ -608,61 +419,9 @@ h1 .dim{color:var(--t3);}
 .xp-focus{display:flex;flex-wrap:wrap;gap:6px;}
 .xp-focus span{font-family:var(--mono);font-size:11px;color:var(--t3);border:1px solid var(--line);border-radius:4px;padding:4px 9px;}
 .xp-item.now .xp-focus span{color:var(--t2);border-color:var(--line-2);}
-.xp-sys{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:22px 0 0;}
-.xp-sys div{background:var(--bg-3);padding:12px 14px;font-family:var(--mono);font-size:11px;color:var(--t2);letter-spacing:.02em;}
-.xp-sys div small{display:block;font-size:9.5px;color:var(--t4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
 @media (max-width:1024px){.xp-item{grid-template-columns:160px 1fr;gap:28px;}}
-@media (max-width:860px){.arc span{flex:1 1 45%;}.arc span:nth-child(3){border-left:none;border-top:1px solid var(--line);}.arc span:nth-child(4){border-top:1px solid var(--line);}.xp-item{grid-template-columns:1fr;gap:14px;padding-left:36px;}.xp-item.now .xp-body{padding:24px 22px;}.xp-sys{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:560px){.arc span{flex:1 1 100%;border-left:none!important;}.arc span + span{border-top:1px solid var(--line);}.xp-item.now .xp-body{padding:20px 16px;}.xp-item.now .xp-body h3{font-size:24px;}}
-
-/* ============================================================
-   08 · APPROACH
-   ============================================================ */
-.appr{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
-.appr-side{position:sticky;top:110px;}
-.appr-side .h2{margin-bottom:18px;}
-.appr-side .cur{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--bg-2);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;}
-.appr-side .cur .big{font-size:36px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--t1);line-height:1;}
-.appr-side .cur .big small{font-size:14px;color:var(--t4);letter-spacing:0;}
-.appr-side .cur .name{font-size:16px;color:var(--t1);font-weight:500;}
-.appr-side .cur .label{margin-top:2px;}
-.steps{position:relative;padding-left:44px;}
-.steps::before{content:'';position:absolute;left:11px;top:34px;height:var(--len,calc(100% - 68px));width:1px;background:var(--line);}
-.steps .prog{position:absolute;left:11px;top:34px;width:1px;height:var(--len,calc(100% - 68px));background:var(--acc);transform:scaleY(var(--p,0));transform-origin:0 0;transition:transform .35s var(--e-out);}
-.steps .ind{position:absolute;left:7px;top:calc(34px + var(--len,calc(100% - 68px))*var(--p,0));width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);transform:translateY(-50%);transition:top .35s var(--e-out);}
-.step{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:20px;position:relative;transition:opacity var(--d-comp) ease;}
-.step:last-child{border-bottom:none;}
-.step::before{content:'';position:absolute;left:-36px;top:calc(22px + 12px);width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--line-2);transition:background var(--d-comp) ease,border-color var(--d-comp) ease;}
-.step.done::before,.step.active::before{background:var(--acc);border-color:var(--acc);}
-.step .sn{font-family:var(--mono);font-size:12px;color:var(--t4);padding-top:6px;transition:color var(--d-comp) ease;}
-.step h3{font-size:20px;font-weight:500;letter-spacing:-.015em;margin:0 0 6px;color:var(--t3);transition:color var(--d-comp) ease;}
-.step p{margin:0;color:var(--t4);font-size:14.5px;line-height:1.6;transition:color var(--d-comp) ease;}
-.step.active h3,.step.done h3{color:var(--t1);}
-.step.active p,.step.done p{color:var(--t2);}
-.step.active .sn{color:var(--acc);}
-@media (max-width:1024px){.appr{gap:48px;}}
-@media (max-width:860px){.appr{grid-template-columns:1fr;gap:40px;}.appr-side{position:static;}.appr-side .cur{display:none;}}
-
-/* ============================================================
-   09 · TECHNOLOGY
-   ============================================================ */
-.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;}
-.tg{background:var(--bg);padding:28px 28px 24px;}
-.tg h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);margin:0 0 20px;display:flex;align-items:center;gap:10px;font-weight:500;}
-.tg h3::before{content:'';width:6px;height:6px;border-radius:1px;background:var(--acc);}
-.tg:nth-child(2) h3::before{background:var(--ok);}
-.tg:nth-child(3) h3::before{background:var(--amber);}
-.tg:nth-child(4) h3::before{background:var(--t2);}
-.tg:nth-child(5) h3::before{background:var(--acc-line);}
-.tg ul{list-style:none;margin:0;padding:0;display:grid;gap:0;}
-.tg li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline;transition:background var(--d-micro) ease;}
-.tg li:hover{background:linear-gradient(90deg,rgba(255,255,255,.02),transparent);}
-.tg li .k{font-family:var(--mono);font-size:12.5px;color:var(--t1);}
-.tg li .v{font-size:12.5px;color:var(--t3);line-height:1.5;}
-.tg.wide{grid-column:span 2;}
-.tg.wide ul{grid-template-columns:1fr 1fr;column-gap:32px;}
-@media (max-width:1024px){.tech{grid-template-columns:repeat(2,1fr);}.tg.wide{grid-column:span 1;}.tg.wide ul{grid-template-columns:1fr;}}
-@media (max-width:640px){.tech{grid-template-columns:1fr;}.tg{padding:22px 16px 18px;}.tg li{grid-template-columns:104px 1fr;}}
+@media (max-width:860px){.xp-item{grid-template-columns:1fr;gap:14px;padding-left:36px;}.xp-item.now .xp-body{padding:24px 22px;}}
+@media (max-width:560px){.xp-item.now .xp-body{padding:20px 16px;}.xp-item.now .xp-body h3{font-size:24px;}}
 
 /* ============================================================
    10 · ABOUT
@@ -699,9 +458,6 @@ h1 .dim{color:var(--t3);}
 .post .pd{font-family:var(--mono);font-size:11.5px;color:var(--t3);padding-top:6px;text-align:right;}
 .post .pa{font-family:var(--mono);font-size:18px;color:var(--t4);padding-top:2px;transition:color var(--d-micro) ease,transform var(--d-micro) var(--e-out);}
 .post:hover .pa{color:var(--t1);transform:translate(3px,-3px);}
-.topics{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;}
-.topics .label{margin-right:8px;}
-.topics span{font-family:var(--mono);font-size:11.5px;color:var(--t3);border:1px dashed var(--line-2);border-radius:4px;padding:5px 10px;}
 @media (max-width:1024px){.post{grid-template-columns:130px 1fr 150px 24px;gap:20px;}}
 @media (max-width:760px){.post{grid-template-columns:1fr;gap:10px;padding:24px 0;}.post .pd{text-align:left;padding-top:0;}.post .pa{position:absolute;right:0;top:24px;}.post h3{padding-right:32px;}}
 
@@ -737,22 +493,16 @@ h1 .dim{color:var(--t3);}
 /* ============================================================
    FOOTER
    ============================================================ */
-footer{border-top:1px solid var(--line);padding:96px 0 40px;position:relative;overflow:hidden;}
+footer{border-top:1px solid var(--line);padding:48px 0 40px;position:relative;overflow:hidden;}
 footer::before{content:'';position:absolute;inset:0;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 60%,transparent);mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 60%,transparent);opacity:.5;pointer-events:none;}
-.foot-cta{position:relative;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-bottom:64px;border-bottom:1px solid var(--line);}
-.foot-cta h2{font-size:clamp(34px,5vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0;max-width:16ch;text-wrap:balance;}
-.foot-cta .go{font-size:18px;text-decoration:none;display:inline-flex;align-items:center;gap:12px;color:var(--t1);border-bottom:1px solid var(--line-3);padding-bottom:6px;transition:border-color var(--d-micro) ease;white-space:nowrap;}
-.foot-cta .go .arr{font-family:var(--mono);transition:transform var(--d-micro) var(--e-out);}
-.foot-cta .go:hover{border-color:var(--t1);}
-.foot-cta .go:hover .arr{transform:translateX(4px);}
-.foot-bot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:32px;}
+.foot-bot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
 .foot-id .name{font-weight:500;font-size:15px;}
 .foot-id .role{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-top:4px;}
 .foot-links{display:flex;gap:6px 24px;flex-wrap:wrap;}
 .foot-links a{font-size:13.5px;text-decoration:none;color:var(--t2);transition:color var(--d-micro) ease;min-height:32px;display:inline-flex;align-items:center;}
 .foot-links a:hover{color:var(--t1);}
 .foot-copy{font-family:var(--mono);font-size:11px;color:var(--t4);letter-spacing:.04em;}
-@media (max-width:860px){.foot-cta{grid-template-columns:1fr;align-items:start;padding-bottom:48px;}footer{padding:72px 0 32px;}}
+@media (max-width:860px){footer{padding:40px 0 32px;}}
 </style>
 </head>
 <body>
@@ -768,7 +518,6 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
     <ul class="nav-links" id="navLinks">
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#approach">Approach</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#insights">Insights</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -787,10 +536,9 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
 <div class="mobile-menu" id="mobileMenu">
   <a class="mm-link" href="#work"><span>Work</span><span class="idx">01</span></a>
   <a class="mm-link" href="#experience"><span>Experience</span><span class="idx">02</span></a>
-  <a class="mm-link" href="#approach"><span>Approach</span><span class="idx">03</span></a>
-  <a class="mm-link" href="#about"><span>About</span><span class="idx">04</span></a>
-  <a class="mm-link" href="#insights"><span>Insights</span><span class="idx">05</span></a>
-  <a class="mm-link" href="#contact"><span>Contact</span><span class="idx">06</span></a>
+  <a class="mm-link" href="#about"><span>About</span><span class="idx">03</span></a>
+  <a class="mm-link" href="#insights"><span>Insights</span><span class="idx">04</span></a>
+  <a class="mm-link" href="#contact"><span>Contact</span><span class="idx">05</span></a>
   <div class="mm-foot">
     <span class="status"><span class="status-dot" aria-hidden="true"></span>Building AI systems for finance &amp; operations</span>
     <a href="#contact" class="btn btn-primary">Let's talk <span class="arr">→</span></a>
@@ -833,103 +581,29 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
   </div>
 </section>
 
-<!-- ============================================================ 02 FEATURED CASE STUDY -->
-<section class="rule" id="case-study" data-reveal>
-  <div class="wrap">
-    <p class="eyebrow r"><span class="idx">02</span>Featured case study</p>
-    <article class="case r">
-      <div class="case-top">
-        <div>
-          <div class="kicker"><span class="pill">01 · Finance</span><span class="label">AI automation + finance + operations</span></div>
-          <h3>Finance &amp; Portfolio Automation</h3>
-          <p class="sub">Turning fragmented financial data and repetitive finance operations into connected, automated workflows.</p>
-        </div>
-        <button class="btn" type="button" data-open="finops">Open case study <span class="arr">→</span></button>
-      </div>
-      <div class="case-body">
-        <div class="case-text">
-          <div class="cblock">
-            <span class="label">The problem</span>
-            <p>Finance teams were spending hours each week manually pulling data from accounting systems into spreadsheets to build recurring reports. Manual financial operations mean moving the same information between accounting software, spreadsheets, email and approval steps, over and over.</p>
-          </div>
-          <div class="cblock">
-            <span class="label">The system</span>
-            <p>An automation pipeline connects accounting APIs to processed data, feeding Google Sheets and a dashboard layer for ongoing financial insight. AI and automation workflows connect the financial systems, process the information, and route actions, with a human review step where a decision matters.</p>
-          </div>
-          <div class="cblock">
-            <span class="label">The outcome</span>
-            <div>
-              <p><strong>6+ finance workflows automated</strong> and more than <strong>15 hours of weekly manual work saved</strong> for clients.</p>
-              <div class="case-out">
-                <div><b>6<small>+</small></b><span>workflows automated</span></div>
-                <div><b>15<small>+ hrs</small></b><span>saved per week</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="case-viz">
-          <span class="label">System</span>
-          <div class="pipe" id="casePipe" style="--h:100%">
-            <span class="draw" aria-hidden="true"></span>
-            <span class="runner" aria-hidden="true"></span>
-            <div class="pnode" style="--i:0"><span class="t">Xero</span><span class="s">source</span></div>
-            <div class="pnode" style="--i:1"><span class="t">APIs</span><span class="s">extract</span></div>
-            <div class="pnode" style="--i:2"><span class="t">Automation layer</span><span class="s">n8n · python</span></div>
-            <div class="pnode" style="--i:3"><span class="t">Data processing</span><span class="s">llm · mcp</span></div>
-            <div class="pnode" style="--i:4"><span class="t">Google Sheets / Dashboards</span><span class="s">deliver</span></div>
-            <div class="pnode human" style="--i:5"><span class="t">Review / decision</span><span class="s">act</span></div>
-          </div>
-          <div>
-            <span class="label" style="display:block;margin-bottom:10px;">Built with</span>
-            <div class="stack"><span>n8n</span><span>Xero API</span><span>Python</span><span>LLMs</span><span>MCP</span><span>Google Sheets</span><span>APIs</span></div>
-          </div>
-          <div class="case-cta">
-            <span class="label">The problem and the result matter more than the stack.</span>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============================================================ 03 SELECTED WORK -->
+<!-- ============================================================ 02 SELECTED WORK -->
 <section class="rule" id="work" data-reveal>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow r"><span class="idx">03</span>Selected work</p>
+        <p class="eyebrow r"><span class="idx">02</span>Selected work</p>
         <h2 class="h2 r">Systems built end to end.</h2>
       </div>
-      <p class="lede r">Five systems across finance, operations, customer support and conversational AI. Each one is a full pipeline, not a single AI call. Open any of them for the problem, architecture, workflow and outcome.</p>
-    </div>
-    <div class="filters r" id="filters" role="group" aria-label="Filter projects">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="Finance">Finance</button>
-      <button class="filter-btn" data-filter="AI Automation">AI Automation</button>
-      <button class="filter-btn" data-filter="AI Engineering">AI Engineering</button>
-      <button class="filter-btn" data-filter="Business">Business</button>
-      <button class="filter-btn" data-filter="SaaS">SaaS</button>
-      <button class="filter-btn" data-filter="Research">Research</button>
+      <p class="lede r">Five systems across finance, operations and conversational AI. Each one is a full pipeline, not a single AI call. Open any for the problem, architecture and outcome.</p>
     </div>
     <div class="work-list r" id="workList"><!-- rendered by JS --></div>
   </div>
 </section>
 
-<!-- ============================================================ 04 EXPERIENCE -->
+<!-- ============================================================ 03 EXPERIENCE -->
 <section class="rule" id="experience" data-reveal>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow r"><span class="idx">04</span>Experience</p>
+        <p class="eyebrow r"><span class="idx">03</span>Experience</p>
         <h2 class="h2 r">From shipping websites to automating finance.</h2>
       </div>
       <p class="lede r">The roles are the resume. The direction is the point: each step moved closer to the place where AI, automation and real business systems meet.</p>
-    </div>
-    <div class="arc r" aria-label="Career progression">
-      <span><b class="n">01</b>Web development</span>
-      <span><b class="n">02</b>AI engineering</span>
-      <span><b class="n">03</b>Automation</span>
-      <span><b class="n">04</b>Financial operations automation</span>
     </div>
     <div class="xp">
       <div class="xp-item now r">
@@ -943,12 +617,6 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
           <p>Working directly with clients on requirements and building end-to-end automation pipelines for financial operations. Automated <strong>6+ finance workflows</strong> and helped save clients <strong>more than 15 hours of weekly manual work</strong>.</p>
           <div class="xp-focus">
             <span>AI workflow automation</span><span>LLMs</span><span>APIs</span><span>Tool calling</span><span>MCP</span><span>Client communication</span><span>Finance systems</span>
-          </div>
-          <div class="xp-sys" aria-label="What the role connects">
-            <div><small>Reasoning</small>LLMs · agents</div>
-            <div><small>Integration</small>APIs · tool calling · MCP</div>
-            <div><small>Systems</small>Financial software</div>
-            <div><small>People</small>Client requirements</div>
           </div>
         </div>
       </div>
@@ -980,101 +648,11 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
   </div>
 </section>
 
-<!-- ============================================================ 05 APPROACH -->
-<section class="rule" id="approach" data-reveal>
-  <div class="wrap appr">
-    <div class="appr-side">
-      <p class="eyebrow r"><span class="idx">05</span>Approach</p>
-      <h2 class="h2 r">How I work.</h2>
-      <p class="lede r">The sequence I move through on most projects. Not a formality, just the order that tends to produce systems people keep using.</p>
-      <div class="cur r" aria-live="polite" aria-atomic="true">
-        <span class="big"><span id="curN">01</span><small> / 07</small></span>
-        <div><div class="name" id="curName">Understand</div><span class="label">Current step</span></div>
-      </div>
-    </div>
-    <div class="steps r" id="steps">
-      <span class="prog" aria-hidden="true"></span>
-      <span class="ind" aria-hidden="true"></span>
-      <div class="step"><span class="sn">01</span><div><h3>Understand</h3><p>Understand the business, user or technical problem before touching tools.</p></div></div>
-      <div class="step"><span class="sn">02</span><div><h3>Identify</h3><p>Find bottlenecks, repetitive processes and opportunities where a system would pay for itself.</p></div></div>
-      <div class="step"><span class="sn">03</span><div><h3>Design</h3><p>Design a practical AI or automation solution, including where humans stay in control.</p></div></div>
-      <div class="step"><span class="sn">04</span><div><h3>Build</h3><p>Develop and integrate the system with the APIs, data and tools it has to live with.</p></div></div>
-      <div class="step"><span class="sn">05</span><div><h3>Test</h3><p>Validate reliability and real-world performance, especially the edge cases.</p></div></div>
-      <div class="step"><span class="sn">06</span><div><h3>Improve</h3><p>Iterate based on results and feedback from the people actually using it.</p></div></div>
-      <div class="step"><span class="sn">07</span><div><h3>Measure</h3><p>Focus on actual value, efficiency and outcomes, not activity.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 06 TECHNOLOGY -->
-<section class="rule" id="technology" data-reveal>
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow r"><span class="idx">06</span>Technology</p>
-        <h2 class="h2 r">Tools, organized by what they enable.</h2>
-      </div>
-      <p class="lede r">Not a badge wall. Each tool with the job it does in the systems I build.</p>
-    </div>
-    <div class="tech r">
-      <div class="tg">
-        <h3>AI engineering</h3>
-        <ul>
-          <li><span class="k">Python</span><span class="v">Core language for AI systems, data processing and backend logic</span></li>
-          <li><span class="k">LLMs</span><span class="v">Reasoning, extraction, generation and classification inside workflows</span></li>
-          <li><span class="k">RAG</span><span class="v">Grounding answers in real documents and business data</span></li>
-          <li><span class="k">Embeddings</span><span class="v">Semantic retrieval over knowledge, stored in ChromaDB</span></li>
-          <li><span class="k">AI agents</span><span class="v">Multi-step reasoning with tool use and human handoff</span></li>
-        </ul>
-      </div>
-      <div class="tg">
-        <h3>Automation</h3>
-        <ul>
-          <li><span class="k">n8n</span><span class="v">Workflow orchestration and business process automation</span></li>
-          <li><span class="k">MCP</span><span class="v">Connecting AI systems to external tools and business systems</span></li>
-          <li><span class="k">Tool calling</span><span class="v">Letting models act on real systems, with guardrails</span></li>
-          <li><span class="k">APIs</span><span class="v">The integration surface between platforms and services</span></li>
-          <li><span class="k">Workflows</span><span class="v">Turning manual processes into scheduled, monitored pipelines</span></li>
-        </ul>
-      </div>
-      <div class="tg">
-        <h3>Finance &amp; business systems</h3>
-        <ul>
-          <li><span class="k">Xero</span><span class="v">Accounting data and financial workflow integration</span></li>
-          <li><span class="k">Financial data</span><span class="v">Transactions, ledgers, portfolio and market data pipelines</span></li>
-          <li><span class="k">Dashboards</span><span class="v">Turning processed data into ongoing financial insight</span></li>
-          <li><span class="k">Google Sheets</span><span class="v">The reporting layer finance teams already work in</span></li>
-          <li><span class="k">Workflows</span><span class="v">Approvals, reporting and handoffs between people and systems</span></li>
-        </ul>
-      </div>
-      <div class="tg">
-        <h3>Backend &amp; data</h3>
-        <ul>
-          <li><span class="k">FastAPI</span><span class="v">APIs powering AI systems</span></li>
-          <li><span class="k">Django</span><span class="v">Application backends and admin tooling</span></li>
-          <li><span class="k">PostgreSQL</span><span class="v">Structured application data, alongside MongoDB</span></li>
-          <li><span class="k">Redis</span><span class="v">Caching and fast access for responsive services</span></li>
-          <li><span class="k">Docker</span><span class="v">Reproducible builds and deployment</span></li>
-        </ul>
-      </div>
-      <div class="tg wide">
-        <h3>Infrastructure</h3>
-        <ul>
-          <li><span class="k">AWS</span><span class="v">Cloud services and serverless APIs, including Lambda</span></li>
-          <li><span class="k">Cloud</span><span class="v">Running systems reliably on AWS and Azure</span></li>
-          <li><span class="k">Git</span><span class="v">Version control for code, with MLflow and DVC for experiments</span></li>
-          <li><span class="k">Deployment</span><span class="v">Shipping systems and keeping them running</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 07 ABOUT -->
+<!-- ============================================================ 04 ABOUT -->
 <section class="rule" id="about" data-reveal>
   <div class="wrap about">
     <div>
-      <p class="eyebrow r"><span class="idx">07</span>About</p>
+      <p class="eyebrow r"><span class="idx">04</span>About</p>
       <figure class="photo r" style="margin:0">
         <img src="images/ashim-portrait-600.webp" srcset="images/ashim-portrait-600.webp 600w, images/ashim-portrait.webp 1200w" sizes="(max-width:860px) 360px, 400px" alt="Portrait of Ashim Kc" width="600" height="639" loading="lazy" decoding="async">
         <figcaption class="cap"><span><i aria-hidden="true"></i>Ashim Kc</span><span>Kathmandu, Nepal</span></figcaption>
@@ -1085,19 +663,19 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
       <p class="r">My work sits between <strong>AI engineering, automation, backend systems and business operations</strong>. I like understanding how something works today, finding what slows it down, and figuring out how a system can make it simpler and more reliable.</p>
       <p class="r">I am particularly interested in applying AI where it creates <strong>measurable operational value</strong>: a finance team that stops rebuilding the same report by hand, a support queue that gets triaged before anyone opens it, a process that runs on schedule instead of on memory. Less AI for the sake of AI, more systems that quietly do the work.</p>
       <div class="explore r">
-        <span class="label"><span class="status-dot" aria-hidden="true"></span>Currently exploring</span>
-        <div class="tags"><span>AI agents</span><span>Automation</span><span>MCP</span><span>Intelligent workflows</span><span>RAG at scale</span></div>
+        <span class="label"><span class="status-dot" aria-hidden="true"></span>Working with</span>
+        <div class="tags"><span>Python</span><span>LLMs</span><span>AI agents</span><span>RAG</span><span>MCP</span><span>n8n</span><span>FastAPI</span><span>PostgreSQL</span><span>Xero API</span><span>Google Sheets</span><span>AWS</span><span>Docker</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ 08 INSIGHTS -->
+<!-- ============================================================ 05 INSIGHTS -->
 <section class="rule" id="insights" data-reveal>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow r"><span class="idx">08</span>Insights</p>
+        <p class="eyebrow r"><span class="idx">05</span>Insights</p>
         <h2 class="h2 r">Thinking about AI, automation and financial systems.</h2>
       </div>
       <p class="lede r">Technical writing on the systems behind the work: backend architecture, reliability, and where AI earns its place.</p>
@@ -1107,12 +685,6 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
         <span class="pc">AI in finance</span>
         <div><h3>AI in Finance: A Practical Framework for Leveraging It</h3><p>Less prediction, more practice: what actually happens when you put AI into real finance workflows — invoices, reconciliations, reports and the systems in between.</p></div>
         <span class="pd">Sep 16, 2026 · 9 min</span>
-        <span class="pa" aria-hidden="true">↗</span>
-      </a>
-      <a class="post" href="https://medium.com/@ashimkc7297/can-ai-fix-traffic-a-deep-dive-into-multi-agent-reinforcement-learning-ef53ec15b5a9?postPublishedType=repub" target="_blank" rel="noopener">
-        <span class="pc">Reinforcement learning</span>
-        <div><h3>Can AI Fix Traffic? A Deep Dive into Multi-Agent Reinforcement Learning</h3><p>Despite decades of optimization, most traffic lights still follow fixed schedules or rely on limited sensor data. They react, but they don't adapt.</p></div>
-        <span class="pd">May 6, 2026 · 8 min</span>
         <span class="pa" aria-hidden="true">↗</span>
       </a>
       <a class="post" href="https://medium.com/@ashimkc7297/implementing-redis-in-a-django-application-03060e516209" target="_blank" rel="noopener">
@@ -1128,18 +700,14 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
         <span class="pa" aria-hidden="true">↗</span>
       </a>
     </div>
-    <div class="topics r">
-      <span class="label">Writing toward</span>
-      <span>AI in finance</span><span>Finance automation</span><span>AI agents</span><span>MCP</span><span>Human-in-the-loop systems</span><span>AI reliability</span><span>RAG</span><span>Backend architecture</span>
-    </div>
   </div>
 </section>
 
-<!-- ============================================================ 09 CONTACT -->
+<!-- ============================================================ 06 CONTACT -->
 <section class="rule" id="contact" data-reveal>
   <div class="wrap contact">
     <div>
-      <p class="eyebrow r"><span class="idx">09</span>Contact</p>
+      <p class="eyebrow r"><span class="idx">06</span>Contact</p>
       <h2 class="h2 r">Let's solve something.</h2>
       <p class="lede r">For finance and operations teams, founders and engineers working on problems where AI, automation and real business systems meet. Bring the workflow as it exists today.</p>
       <form class="form r" id="contactForm" action="https://formsubmit.co/ashimkc7297@gmail.com" method="POST">
@@ -1194,10 +762,6 @@ footer::before{content:'';position:absolute;inset:0;background-image:linear-grad
 <!-- ============================================================ FOOTER -->
 <footer>
   <div class="wrap">
-    <div class="foot-cta">
-      <h2>Have a workflow worth automating?</h2>
-      <a class="go" href="mailto:ashimkc7297@gmail.com">Let's talk <span class="arr">→</span></a>
-    </div>
     <div class="foot-bot">
       <div class="foot-id">
         <div class="name">Ashim Kc</div>
@@ -1363,9 +927,9 @@ function onScroll(){
   nav.classList.toggle('scrolled', y > 24);
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-  approachTick();
 }
 window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive:true });
+onScroll();
 
 const burger = $('#burger'), mobileMenu = $('#mobileMenu');
 burger.addEventListener('click', () => {
@@ -1518,42 +1082,6 @@ if (reduced || !('IntersectionObserver' in window)) {
 /* ------------------------------------------------------------
    03 · ACCOUNTS PAYABLE FLOW (illustrative)
    ------------------------------------------------------------ */
-(function apFlow(){
-  const steps = $$('#apFlow .fstep'), bar = $('#apBar'), status = $('#apStatus'); if (!steps.length) return;
-  const words = ['Received','Extracted','Validated','Matched','Approved','Paid'];
-  const setStatic = () => { steps.forEach((s, i) => { s.classList.add('done'); s.querySelector('.st span').textContent = words[i]; }); bar.style.width = '100%'; status.textContent = 'complete'; };
-  if (reduced) { setStatic(); return; }
-  let i = -1, t = 0, running = false;
-  function reset(){ steps.forEach(s => { s.classList.remove('done','active'); s.querySelector('.st span').textContent = 'Pending'; }); bar.style.width = '0'; i = -1; status.textContent = 'idle'; }
-  function tick(){
-    if (i >= 0 && i < steps.length) { steps[i].classList.remove('active'); steps[i].classList.add('done'); steps[i].querySelector('.st span').textContent = words[i]; }
-    i++;
-    if (i < steps.length) {
-      steps[i].classList.add('active'); steps[i].querySelector('.st span').textContent = i === 4 ? 'Awaiting' : 'Running';
-      bar.style.width = `${((i + .5) / steps.length) * 100}%`;
-      status.textContent = `step ${i+1} / ${steps.length}`;
-      t = setTimeout(tick, i === 4 ? 1900 : 1150);
-    } else {
-      bar.style.width = '100%'; status.textContent = 'complete';
-      t = setTimeout(() => { reset(); t = setTimeout(tick, 500); }, 2200);
-    }
-  }
-  const io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { running = true; reset(); t = setTimeout(tick, 400); }
-    else if (!e.isIntersecting && running) { running = false; clearTimeout(t); }
-  }, { threshold:0.25 });
-  io.observe($('#apConsole'));
-})();
-
-/* ------------------------------------------------------------
-   05 · CASE PIPE runner height
-   ------------------------------------------------------------ */
-(function pipe(){
-  const p = $('#casePipe'); if (!p) return;
-  const set = () => p.style.setProperty('--h', (p.offsetHeight - 28) + 'px');
-  set(); window.addEventListener('resize', set, { passive:true });
-})();
-
 /* ------------------------------------------------------------
    06 · PROJECTS
    ------------------------------------------------------------ */
@@ -1577,17 +1105,6 @@ function render(){
   });
 }
 render();
-
-$('#filters').addEventListener('click', e => {
-  const b = e.target.closest('.filter-btn'); if (!b) return;
-  $$('.filter-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
-  const f = b.dataset.filter;
-  $$('.proj', list).forEach((card, i) => {
-    const show = f === 'all' || card.dataset.cats.split('|').includes(f);
-    card.classList.toggle('hidden', !show);
-    if (show && !reduced) { card.style.animation = 'none'; card.offsetHeight; card.style.animation = ''; card.animate([{ opacity:0, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:380, delay:i*40, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards' }); }
-  });
-});
 
 /* ------------------------------------------------------------
    DRAWER
@@ -1631,41 +1148,6 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-$$('[data-open]').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.open, b)));
-
-/* ------------------------------------------------------------
-   08 · APPROACH scroll indicator
-   ------------------------------------------------------------ */
-const stepsWrap = $('#steps'), stepEls = $$('.step', stepsWrap), curN = $('#curN'), curName = $('#curName');
-let lastActive = -1;
-function approachTick(){
-  if (!stepsWrap) return;
-  const r = stepsWrap.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > window.innerHeight) return;
-  const line = window.innerHeight * 0.55;
-  let active = -1;
-  stepEls.forEach((s, i) => { if (s.getBoundingClientRect().top + 34 <= line) active = i; });
-  if (reduced) active = Math.max(active, 0);
-  // progress fraction: position of the active marker within the line
-  const first = stepEls[0].getBoundingClientRect().top + 34 - r.top;
-  const lastM = stepEls[stepEls.length-1].getBoundingClientRect().top + 34 - r.top;
-  const len = Math.max(1, lastM - first);
-  let p = 0;
-  if (active >= 0) {
-    const marker = stepEls[active].getBoundingClientRect().top + 34 - r.top;
-    p = Math.max(0, Math.min(1, (marker - first) / len));
-  }
-  stepsWrap.style.setProperty('--len', len + 'px');
-  stepsWrap.style.setProperty('--p', p.toFixed(4));
-  if (active !== lastActive) {
-    lastActive = active;
-    stepEls.forEach((s, i) => { s.classList.toggle('active', i === active); s.classList.toggle('done', i < active); });
-    if (active >= 0) { curN.textContent = String(active+1).padStart(2,'0'); curName.textContent = stepEls[active].querySelector('h3').textContent; }
-  }
-}
-if (reduced) { stepEls.forEach(s => s.classList.add('done')); stepsWrap.style.setProperty('--p', 1); }
-approachTick();
-onScroll();
 
 /* ------------------------------------------------------------
    CONTACT FORM (formsubmit.co) — same behaviour as before
