@@ -29,6 +29,7 @@
   "email": "mailto:ashimkc7297@gmail.com",
   "image": "https://www.ashimkchhetri.com.np/images/ashim-portrait.webp",
   "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+  "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "L1 Xero Certified Associate", "url": "https://learning.central.xero.com/student/award/Y7GDH2wmmNJkP8Vi2sGBWrj2", "recognizedBy": { "@type": "Organization", "name": "Xero" } },
   "sameAs": ["https://www.linkedin.com/in/ashimkchhetri/", "https://github.com/aseeeem-kc/", "https://medium.com/@ashimkc7297"]
 }
 </script>
@@ -56,22 +57,19 @@
         <a class="btn" href="#book">Book a 30-minute call</a>
         <a class="quiet" href="#work">See what I build</a>
       </div>
+      <p class="cert"><b>Xero Certified Associate, Level 1</b> <a href="https://learning.central.xero.com/student/award/Y7GDH2wmmNJkP8Vi2sGBWrj2" target="_blank" rel="noopener">View certificate</a></p>
     </div>
 
-    <div class="paper" id="puzzle">
-      <h2>You’re the AI today. Sort these 3 charges.</h2>
-      <ol class="charges">
-        <li class="on"><span class="who">Cafe</span><span class="amt">$64.20</span><span class="when">Sat 14 Nov</span><span class="code">Uncoded</span></li>
-        <li><span class="who">Cleaning company, twice</span><span class="amt">$840.00</span><span class="when">Tue 10 and Thu 12 Nov</span><span class="code">Uncoded</span></li>
-        <li><span class="who">Petrol station</span><span class="amt">$92.15</span><span class="when">Sun 15 Nov</span><span class="code">Uncoded</span></li>
-      </ol>
-      <div class="ask">
-        <p class="q" tabindex="-1">A cafe on a Saturday. Business or not?</p>
-        <p class="why" hidden></p>
-        <div class="opts">
-          <button type="button">Business</button><button type="button">Personal</button><button type="button">Ask the owner</button>
-        </div>
-      </div>
+    <div class="paper" id="close">
+      <h2>November is ready to close</h2>
+      <p class="sub">An example of month-end with the work already done. You just approve it.</p>
+      <ul class="items">
+        <li><span class="what">Bank reconciliation</span><span class="state">Every transaction matched</span><button type="button" aria-label="Approve bank reconciliation">Approve</button></li>
+        <li><span class="what">Recurring journals</span><span class="state">Rent, payroll and depreciation drafted</span><button type="button" aria-label="Approve recurring journals">Approve</button></li>
+        <li><span class="what">Balance sheet</span><span class="state">Checked against bank statements</span><button type="button" aria-label="Approve balance sheet">Approve</button></li>
+        <li><span class="what">Management report</span><span class="state">Written, with what changed and why</span><button type="button" aria-label="Approve management report">Approve</button></li>
+      </ul>
+      <div class="result" role="status"><p>4 left to approve</p></div>
     </div>
   </section>
 
@@ -99,6 +97,16 @@
     </ol>
   </section>
 
+  <section class="wrap tools">
+    <h2>The tools I work in</h2>
+    <dl>
+      <div><dt>Accounting</dt><dd><ul><li><img src="images/tools/xero.svg" alt="" width="28" height="28">Xero</li><li><img src="images/tools/quickbooks.svg" alt="" width="28" height="28">QuickBooks</li><li><img src="images/tools/myob.svg" alt="" width="28" height="28">MYOB</li></ul></dd></div>
+      <div><dt>AI agents</dt><dd><ul><li><img src="images/tools/claude.svg" alt="" width="28" height="28">Claude</li><li><img src="images/tools/grok.svg" alt="" width="28" height="28">Grok</li><li><img src="images/tools/chatgpt.svg" alt="" width="28" height="28">ChatGPT</li></ul></dd></div>
+      <div><dt>Integrations and APIs</dt><dd><ul><li><img src="images/tools/n8n.svg" alt="" width="28" height="28">n8n</li><li><img src="images/tools/python.svg" alt="" width="28" height="28">Python</li><li><img src="images/tools/googlesheets.svg" alt="" width="28" height="28">Google Sheets</li></ul></dd></div>
+    </dl>
+    <p class="more"><b>+ more.</b> Your team uses something else? <a href="#book">Ask me about it</a>.</p>
+  </section>
+
   <section class="wrap about" id="about">
     <img src="images/ashim-portrait.webp" alt="Ashim KC, wearing sunglasses, outdoors" width="1200" height="1278" loading="lazy">
     <div>
@@ -108,8 +116,10 @@
       <p>I’m based in Kathmandu and work remotely with CFOs, finance teams and accounting firms.</p>
       <h3>Experience</h3>
       <ul class="jobs">
-        <li><b>Finance AI Solutions Consultant</b><span>TallyZest AI</span><span class="yr">Nov 2026 to now</span></li>
-        <li><b>AI and Automation, Financial Operations</b><span>Global Teams AI</span><span class="yr">Apr to Nov 2026</span></li>
+        <li><b>Co-founder, Finance AI Automation</b><span class="yr">2026 to now</span><span class="co">TallyZest AI</span><p>I design the month-end, reconciliation and reporting workflows, and decide where a person needs to approve.</p></li>
+        <li><b>AI and Automation, Financial Operations</b><span class="yr">2026</span><span class="co">Global Teams AI</span><p>Worked directly with finance teams and automated more than 10 workflows, connecting accounting software, databases and AI.</p></li>
+        <li><b>Web Development</b><span class="yr">2025</span><span class="co">SmartSites</span><p>Built and maintained more than 20 client websites.</p></li>
+        <li><b>Research and Development</b><span class="yr">2025</span><span class="co">Codynn</span><p>Research work in Python.</p></li>
       </ul>
       <p class="read">I also write about this work. Start with <a href="https://medium.com/@ashimkc7297/ai-in-finance-a-practical-framework-for-leveraging-it-193cd121ff4a">AI in Finance: A Practical Framework</a>.</p>
     </div>
